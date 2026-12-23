@@ -308,7 +308,8 @@ with map_col:  # Наполняем левую колонку.
             colormap.add_to(m)  # Показываем легенду при разных значениях индекса.
 
         folium.LayerControl().add_to(m)  # Переключатель слоёв.
-        
+
+
 
         with control_col:  # Показываем управление отбором в правой панели.
             threshold = st.slider(  # Создаём ползунок порога.
@@ -331,8 +332,9 @@ with map_col:  # Наполняем левую колонку.
                 interactive=False,  # Сохраняем подсказки основного слоя.
             ).add_to(m)  # Добавляем контуры на карту.
 
-        
-        
+
+
+
         west, south, east, north = results_geo.total_bounds  # Получаем границы гексагонального слоя.
         m.fit_bounds([[south, west], [north, east]], padding=(30, 30), max_zoom=15)  # Подбираем масштаб под результат и оставляем поля по краям.
 
